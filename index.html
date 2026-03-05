@@ -60,17 +60,6 @@
             color: var(--error-red) !important;
         }
 
-        .loading-skeleton {
-            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-            background-size: 200% 100%;
-            animation: skeleton-loading 1.5s infinite;
-        }
-
-        @keyframes skeleton-loading {
-            0% { background-position: 200% 0; }
-            100% { background-position: -200% 0; }
-        }
-
         .fade-in { animation: fadeIn 0.4s ease-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         
@@ -78,7 +67,7 @@
         .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen pb-20">
 
     <!-- 頂部導航列 -->
     <nav class="glass-morphism sticky top-0 z-50 shadow-sm border-b border-gray-100">
@@ -105,12 +94,11 @@
     </nav>
 
     <main class="max-w-4xl mx-auto p-4 md:p-6">
-        <!-- 固定選單區塊 (不再被隱藏) -->
+        <!-- 固定選單區塊 -->
         <div id="navigation-tabs" class="flex space-x-2 mb-8 overflow-x-auto pb-2 scrollbar-hide">
             <button onclick="switchView('dashboard')" id="btn-dashboard" class="btn-press tab-btn whitespace-nowrap px-6 py-2.5 rounded-xl font-bold tab-active text-sm">首頁儀表板</button>
             <button onclick="switchView('practice')" id="btn-practice" class="btn-press tab-btn whitespace-nowrap bg-white text-gray-600 px-6 py-2.5 rounded-xl font-bold shadow-sm border border-gray-200 text-sm">每日練習</button>
             <button onclick="switchView('ai-generate')" id="btn-ai-generate" class="btn-press tab-btn whitespace-nowrap bg-blue-50 text-blue-700 px-6 py-2.5 rounded-xl font-bold shadow-sm border border-blue-200 text-sm">✨ AI 命題</button>
-            <button onclick="startExam()" id="btn-exam" class="btn-press tab-btn whitespace-nowrap bg-white text-red-600 px-6 py-2.5 rounded-xl font-bold shadow-sm border border-red-100 text-sm">全真模擬考</button>
             <button onclick="switchView('notebook')" id="btn-notebook" class="btn-press tab-btn whitespace-nowrap bg-white text-gray-600 px-6 py-2.5 rounded-xl font-bold shadow-sm border border-gray-200 text-sm">弱點補帖</button>
         </div>
 
@@ -137,7 +125,7 @@
                         <p class="text-gray-400 text-xs font-bold mb-1 uppercase tracking-wider">待複習錯題</p>
                         <div class="flex items-end justify-between">
                             <p class="text-3xl font-black text-red-600" id="wrong-total-display">0</p>
-                            <i class="fas fa-exclamation-circle text-red-50 hover:text-red-100 text-3xl cursor-pointer" onclick="switchView('notebook')"></i>
+                            <i class="fas fa-exclamation-circle text-red-50 text-3xl cursor-pointer" onclick="switchView('notebook')"></i>
                         </div>
                     </div>
                 </div>
@@ -147,10 +135,10 @@
                     <div class="relative z-10">
                         <div class="flex items-center space-x-2 mb-4">
                             <span class="bg-blue-500 text-white text-[10px] font-black px-2 py-0.5 rounded">HOT WORD</span>
-                            <h4 class="text-blue-100 text-sm font-bold">AI 考情單字預測</h4>
+                            <h4 class="text-blue-100 text-sm font-bold">考前單字預測</h4>
                         </div>
-                        <p id="ai-suggestion-box" class="text-4xl font-black italic tracking-tighter mb-4 loading-skeleton rounded w-48 h-12"></p>
-                        <p class="text-slate-400 text-sm max-w-md">根據最新招考數據分析，此金融專業術語在近年考試中的出現頻率顯著上升。</p>
+                        <p id="ai-suggestion-box" class="text-4xl font-black tracking-tighter mb-4">Maturity Date</p>
+                        <p class="text-slate-400 text-sm max-w-md">金融實務中，此單字常出現在定存或債券合約中，意指「到期日」。</p>
                     </div>
                 </div>
             </div>
@@ -162,22 +150,22 @@
                         <i class="fas fa-brain text-white text-4xl"></i>
                     </div>
                     <h2 class="text-2xl font-black text-gray-800 mb-3">AI 考情命題引擎</h2>
-                    <p class="text-gray-500 mb-10 max-w-sm mx-auto">選擇測驗主題，系統將模擬招考難度產生專屬英文練習題。</p>
+                    <p class="text-gray-500 mb-10 max-w-sm mx-auto">點擊下方主題，生成由 Gemini 2.5 驅動的專屬題目。</p>
                     
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-                        <button onclick="generateAIQuestion('ESG 永續金融與銀行實務')" class="ai-gen-btn btn-press p-5 border-2 border-gray-100 rounded-2xl hover:border-blue-500 hover:bg-blue-50 transition-all font-bold text-gray-700 flex flex-col items-center">
+                        <button onclick="generateAIQuestion('ESG 永續金融')" class="ai-gen-btn btn-press p-5 border-2 border-gray-100 rounded-2xl hover:border-blue-500 hover:bg-blue-50 transition-all font-bold text-gray-700 flex flex-col items-center">
                             <i class="fas fa-leaf text-green-500 mb-2"></i>
                             <span>ESG 永續金融</span>
                         </button>
-                        <button onclick="generateAIQuestion('金融科技(FinTech)與洗錢防制')" class="ai-gen-btn btn-press p-5 border-2 border-gray-100 rounded-2xl hover:border-blue-500 hover:bg-blue-50 transition-all font-bold text-gray-700 flex flex-col items-center">
+                        <button onclick="generateAIQuestion('金融科技與反洗錢')" class="ai-gen-btn btn-press p-5 border-2 border-gray-100 rounded-2xl hover:border-blue-500 hover:bg-blue-50 transition-all font-bold text-gray-700 flex flex-col items-center">
                             <i class="fas fa-shield-alt text-blue-500 mb-2"></i>
                             <span>FinTech / AML</span>
                         </button>
-                        <button onclick="generateAIQuestion('各國央行利率政策與經濟趨勢')" class="ai-gen-btn btn-press p-5 border-2 border-gray-100 rounded-2xl hover:border-blue-500 hover:bg-blue-50 transition-all font-bold text-gray-700 flex flex-col items-center">
+                        <button onclick="generateAIQuestion('國際經濟與央行政策')" class="ai-gen-btn btn-press p-5 border-2 border-gray-100 rounded-2xl hover:border-blue-500 hover:bg-blue-50 transition-all font-bold text-gray-700 flex flex-col items-center">
                             <i class="fas fa-chart-line text-orange-500 mb-2"></i>
-                            <span>經濟政策與趨勢</span>
+                            <span>經濟政策趨勢</span>
                         </button>
-                        <button onclick="generateAIQuestion('商業銀行核心業務與日常實務')" class="ai-gen-btn btn-press p-5 border-2 border-gray-100 rounded-2xl hover:border-blue-500 hover:bg-blue-50 transition-all font-bold text-gray-700 flex flex-col items-center">
+                        <button onclick="generateAIQuestion('銀行業務與授信實務')" class="ai-gen-btn btn-press p-5 border-2 border-gray-100 rounded-2xl hover:border-blue-500 hover:bg-blue-50 transition-all font-bold text-gray-700 flex flex-col items-center">
                             <i class="fas fa-file-contract text-purple-500 mb-2"></i>
                             <span>銀行業務實務</span>
                         </button>
@@ -186,131 +174,80 @@
                     <div id="ai-loading" class="hidden py-6 bg-blue-50 rounded-2xl border border-blue-100">
                         <div class="flex items-center justify-center space-x-3 text-blue-700 font-black">
                             <i class="fas fa-circle-notch fa-spin"></i>
-                            <span>正在從歷屆考古數據庫提取考點...</span>
+                            <span id="ai-loading-text">正在命題中...</span>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- 練習/考試視圖 -->
+            <!-- 練習視圖 -->
             <div id="view-practice" class="view-item hidden fade-in">
-                <div class="bg-white p-6 md:p-12 rounded-[2.5rem] shadow-2xl border border-slate-100 relative overflow-hidden">
-                    <div class="absolute top-0 left-0 w-full h-2 bg-slate-100">
-                        <div id="exam-progress-bar" class="h-full bg-blue-600 transition-all duration-300" style="width: 0%"></div>
-                    </div>
-
+                <div class="bg-white p-6 md:p-12 rounded-[2.5rem] shadow-2xl border border-slate-100 relative">
                     <div class="flex justify-between items-center mb-8">
-                        <button onclick="confirmExit()" class="flex items-center text-gray-400 hover:text-red-500 transition-colors font-bold text-sm">
-                            <i class="fas fa-times-circle mr-2"></i> 結束練習
+                        <button onclick="switchView('dashboard')" class="flex items-center text-gray-400 hover:text-red-500 transition-colors font-bold text-sm">
+                            <i class="fas fa-arrow-left mr-2"></i> 返回
                         </button>
                         <div class="flex gap-2">
-                            <span id="question-source" class="text-[10px] font-black bg-slate-900 text-white px-3 py-1 rounded">來源</span>
-                            <span id="question-type-tag" class="text-[10px] font-black border border-gray-200 text-gray-500 px-3 py-1 rounded">類型</span>
+                            <span id="question-source" class="text-[10px] font-black bg-slate-900 text-white px-3 py-1 rounded">SYSTEM</span>
+                            <span id="question-type-tag" class="text-[10px] font-black border border-gray-200 text-gray-500 px-3 py-1 rounded">PRACTICE</span>
                         </div>
                     </div>
 
-                    <h2 id="question-text" class="text-xl md:text-2xl text-slate-800 font-bold leading-snug mb-10 min-h-[80px]">題目內容加載中...</h2>
-                    
+                    <h2 id="question-text" class="text-xl md:text-2xl text-slate-800 font-bold leading-snug mb-10 min-h-[80px]">載入中...</h2>
                     <div id="options-grid" class="grid grid-cols-1 gap-4 mb-10"></div>
                     
                     <div id="explanation-box" class="hidden fade-in mt-8 bg-slate-50 rounded-3xl p-8 border border-slate-100">
                         <div class="flex flex-col md:flex-row justify-between items-start gap-6">
                             <div class="flex-1">
                                 <h5 class="flex items-center text-blue-600 font-black text-sm mb-3 uppercase tracking-widest">
-                                    <i class="fas fa-info-circle mr-2"></i> 專家解析
+                                    <i class="fas fa-info-circle mr-2"></i> 解題關鍵
                                 </h5>
                                 <p id="explanation-text" class="text-slate-600 leading-relaxed font-medium"></p>
                             </div>
                             <button id="ai-deep-btn" onclick="askAIAssistance()" class="btn-press bg-white border-2 border-blue-600 text-blue-600 px-6 py-3 rounded-2xl text-sm font-black hover:bg-blue-600 hover:text-white transition-all shadow-sm">
-                                ✨ AI 深度詳解
+                                ✨ AI 深度解析
                             </button>
                         </div>
-
-                        <div id="ai-deep-analysis" class="hidden mt-6 p-6 bg-white rounded-2xl border border-blue-100 shadow-sm text-sm text-slate-700 leading-relaxed">
-                            <div class="flex items-center text-blue-800 font-black mb-4 bg-blue-50 w-fit px-3 py-1 rounded-lg">
-                                <i class="fas fa-bolt-lightning mr-2 text-yellow-500"></i> AI 導師補帖
-                            </div>
-                            <div id="ai-analysis-content" class="space-y-3 prose prose-blue"></div>
+                        <div id="ai-deep-analysis" class="hidden mt-6 p-6 bg-white rounded-2xl border border-blue-100 shadow-sm text-sm text-slate-700">
+                            <div id="ai-analysis-content" class="space-y-3"></div>
                         </div>
-
-                        <button id="btn-next-step" onclick="nextQuestion()" class="w-full bg-slate-900 text-white py-5 rounded-2xl font-black shadow-xl mt-8 hover:bg-blue-700 transition-all flex items-center justify-center space-x-2">
-                            <span>下一題</span>
-                            <i class="fas fa-arrow-right"></i>
+                        <button id="btn-next-step" onclick="loadNextQuestion()" class="w-full bg-slate-900 text-white py-5 rounded-2xl font-black shadow-xl mt-8 flex items-center justify-center space-x-2">
+                            <span>下一題</span> <i class="fas fa-arrow-right"></i>
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- 錯題本視圖 -->
+            <!-- 錯題本 -->
             <div id="view-notebook" class="view-item hidden fade-in space-y-4">
                 <div class="flex justify-between items-center bg-white p-4 rounded-2xl border border-gray-100">
-                    <h2 class="text-lg font-black text-slate-800 flex items-center">
-                        <i class="fas fa-book-open text-blue-600 mr-2"></i>
-                        弱點收藏匣 (<span id="wrong-count">0</span>)
-                    </h2>
-                    <button onclick="clearNotebook()" class="text-xs text-gray-400 font-bold hover:text-red-500 transition-colors">
-                        <i class="fas fa-trash-alt mr-1"></i> 全部清除
-                    </button>
+                    <h2 class="text-lg font-black text-slate-800">弱點收藏匣</h2>
+                    <button onclick="clearNotebook()" class="text-xs text-red-400 font-bold">全部清除</button>
                 </div>
                 <div id="notebook-items" class="grid grid-cols-1 gap-4 pb-10"></div>
-            </div>
-
-            <!-- 結果視圖 -->
-            <div id="view-result" class="view-item hidden fade-in text-center py-12">
-                <div id="result-icon" class="mb-6 scale-125"></div>
-                <h2 class="text-3xl font-black text-slate-800 mb-2">測驗結算</h2>
-                <p class="text-gray-400 mb-8 font-bold" id="result-subtitle">表現優異！繼續保持</p>
-                
-                <div class="max-w-sm mx-auto bg-white rounded-[2rem] p-10 shadow-2xl border border-gray-50 mb-10">
-                    <p class="text-[10px] text-gray-400 uppercase font-black tracking-widest mb-2">Final Score</p>
-                    <p class="text-8xl font-black text-blue-600" id="result-score">0</p>
-                    <div class="mt-8 flex justify-between text-xs font-black text-gray-400 uppercase">
-                        <div>題目 <span class="text-slate-800" id="result-total">0</span></div>
-                        <div>答對 <span class="text-green-600" id="result-correct">0</span></div>
-                        <div>金幣 <span class="text-yellow-600" id="result-coins">0</span></div>
-                    </div>
-                </div>
-                
-                <div class="flex gap-4 justify-center">
-                    <button onclick="switchView('dashboard')" class="btn-press bg-gray-200 px-8 py-4 rounded-2xl font-black text-gray-600 hover:bg-gray-300">返回主頁</button>
-                    <button onclick="startExam()" class="btn-press bg-blue-600 px-8 py-4 rounded-2xl font-black text-white shadow-lg hover:bg-blue-700">重新挑戰</button>
-                </div>
             </div>
         </div>
     </main>
 
+    <!-- 狀態標籤 -->
+    <div class="fixed bottom-4 right-4 flex items-center space-x-2 bg-white/80 backdrop-blur px-3 py-1 rounded-full border border-gray-200 text-[10px] font-bold">
+        <span id="ai-status-light" class="w-2 h-2 rounded-full bg-gray-300"></span>
+        <span id="ai-status-text" class="text-gray-400 uppercase tracking-tighter">AI Ready</span>
+    </div>
+
     <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 z-[100] bg-slate-900 text-white px-6 py-3 rounded-full text-sm font-bold shadow-2xl transition-all opacity-0 pointer-events-none transform translate-y-10"></div>
 
     <script>
-        // --- 核心配置 ---
-        const apiKey = "";
-        const STORAGE_KEY = 'bank_pro_v_ultimate_01';
+        const apiKey = ""; // 環境會自動注入
+        const STORAGE_KEY = 'bank_pro_v3_state';
 
-        // --- 核心數據庫 ---
-        const banks = ["台灣銀行", "合作金庫", "第一銀行", "華南銀行", "彰化銀行", "土地銀行", "兆豐銀行"];
-        const subjects = ["The compliance officer", "The central bank", "The internal auditor", "The treasury department", "The mortgage applicant", "The credit committee", "The exchange dealer"];
-        const verbs = ["stipulated", "mandated", "recommended", "notified", "disclosed", "authorized", "validated"];
-        
-        const questionBlueprints = [
-            { type: "文法-虛擬語氣", pattern: (s, v) => `${s} ${v} that the financial report _________ submitted without delay.`, options: ["is", "be", "was", "has been"], ans: 1, exp: "在建議(suggest)、要求(require)後的 that 子句，動詞需用 (should) + 原形動詞。" },
-            { type: "單字-金融實務", pattern: (s, v) => `Banks are required to maintain a certain _________ ratio to ensure they have enough cash.`, options: ["liquidity", "liability", "commodity", "validity"], ans: 0, exp: "Liquidity Ratio（流動性比率）是衡量銀行短期償債能力的重要指標。" },
-            { type: "單字-市場趨勢", pattern: (s, v) => `The Federal Reserve hinted at a potential rate _________ to curb rising inflation.`, options: ["hike", "slash", "freeze", "stagnation"], ans: 0, exp: "Rate hike 意為「升息」。Curb 常用於表示抑制通膨。" },
-            { type: "文法-倒裝句", pattern: (s, v) => `Not only _________ the regulations, but the bank also implemented a new risk system.`, options: ["it updated", "did it update", "it updates", "does it update"], ans: 1, exp: "Not only 置於句首時，句子需採用助動詞倒裝結構。" },
-            { type: "單字-風險控管", pattern: (s, v) => `According to regulations, banks must perform _________ diligence on high-risk customers.`, options: ["due", "fair", "quick", "vague"], ans: 0, exp: "Due Diligence 意為「盡職調查」，是銀行在 KYC 流程中的重要環節。" },
-            { type: "文法-分詞構句", pattern: (s, v) => `_________ the economic downturn, many banks decided to tighten their lending policies.`, options: ["Facing", "Faced", "Being faced", "To face"], ans: 0, exp: "分詞構句。主詞為 banks，與「面對(face)」為主動關係，故用 V-ing。" }
-        ];
-
-        // --- 狀態管理系統 ---
         let state = {
-            view: 'dashboard',
             stats: JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
-                coins: 0, exp: 0, level: 1, streak: 0, todayCount: 0, lastDate: null, wrongAnswers: []
+                coins: 0, exp: 0, level: 1, streak: 0, todayCount: 0, wrongAnswers: []
             },
-            exam: { active: false, list: [], currentIndex: 0, score: 0, correctCount: 0 },
             currentQ: null
         };
 
-        // --- 核心邏輯 ---
         function saveState() {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state.stats));
             updateStatsUI();
@@ -322,16 +259,9 @@
             document.getElementById('level-val').innerText = state.stats.level;
             document.getElementById('streak-val').innerText = state.stats.streak;
             document.getElementById('daily-progress-text').innerText = `${state.stats.todayCount} / 50`;
-            document.getElementById('wrong-count').innerText = state.stats.wrongAnswers.length;
             document.getElementById('wrong-total-display').innerText = state.stats.wrongAnswers.length;
-            
             const expInLevel = state.stats.exp % 1000;
             document.getElementById('exp-bar').style.width = (expInLevel / 10) + '%';
-            const newLevel = Math.floor(state.stats.exp / 1000) + 1;
-            if (newLevel !== state.stats.level) {
-                state.stats.level = newLevel;
-                showToast(`恭喜升級！目前的等級是 Lv.${newLevel}`);
-            }
         }
 
         function showToast(msg) {
@@ -341,15 +271,18 @@
             setTimeout(() => t.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none'), 3000);
         }
 
-        // --- API 呼叫系統 ---
+        // --- AI API Core with Exponential Backoff ---
         async function callGemini(prompt, systemPrompt, generationConfig = null) {
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const model = "gemini-2.5-flash-preview-09-2025";
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+            
             const payload = {
                 contents: [{ parts: [{ text: prompt }] }],
                 systemInstruction: { parts: [{ text: systemPrompt }] }
             };
             if (generationConfig) payload.generationConfig = generationConfig;
 
+            let delay = 1000;
             for (let i = 0; i < 5; i++) {
                 try {
                     const response = await fetch(url, {
@@ -357,107 +290,85 @@
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(payload)
                     });
-                    if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
-                    const result = await response.json();
-                    return result.candidates?.[0]?.content?.parts?.[0]?.text;
+                    
+                    if (response.ok) {
+                        const result = await response.json();
+                        setAIStatus(true);
+                        return result.candidates?.[0]?.content?.parts?.[0]?.text;
+                    }
                 } catch (e) {
-                    if (i === 4) return null;
-                    await new Promise(r => setTimeout(r, Math.pow(2, i) * 1000));
+                    console.error("Retry", i + 1, e);
                 }
+                await new Promise(r => setTimeout(r, delay));
+                delay *= 2;
             }
+            setAIStatus(false);
             return null;
         }
 
-        // --- 修正後的視圖控制 ---
-        function switchView(viewId) {
-            state.view = viewId;
-            
-            // 1. 如果正在考試中但切換到非練習/結果視圖，標記考試結束
-            if (viewId !== 'practice' && viewId !== 'result') {
-                state.exam.active = false;
-                state.currentQ = null;
+        function setAIStatus(online) {
+            const light = document.getElementById('ai-status-light');
+            const text = document.getElementById('ai-status-text');
+            if (online) {
+                light.className = "w-2 h-2 rounded-full bg-green-500";
+                text.innerText = "AI ONLINE";
+                text.className = "text-green-600 uppercase tracking-tighter";
+            } else {
+                light.className = "w-2 h-2 rounded-full bg-red-500";
+                text.innerText = "AI ERROR";
+                text.className = "text-red-500 uppercase tracking-tighter";
             }
+        }
 
-            // 2. 隱藏容器內的所有 view-item (這不會影響導航 Tabs)
+        function switchView(viewId) {
             document.querySelectorAll('.view-item').forEach(el => el.classList.add('hidden'));
-            
-            // 3. 顯示目標視圖
-            const targetView = document.getElementById(`view-${viewId}`);
-            if(targetView) targetView.classList.remove('hidden');
-
-            // 4. 更新按鈕樣式
+            document.getElementById(`view-${viewId}`).classList.remove('hidden');
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
             const activeBtn = document.getElementById(`btn-${viewId}`);
             if (activeBtn) activeBtn.classList.add('tab-active');
-
-            // 5. 視圖特定邏輯
-            if (viewId === 'practice' && !state.exam.active && !state.currentQ) loadNextQuestion();
             if (viewId === 'notebook') renderNotebook();
-            
+            if (viewId === 'practice' && !state.currentQ) loadNextQuestion();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function confirmExit() {
-            if (state.exam.active && confirm("模擬考進行中，確定離開？")) switchView('dashboard');
-            else if (!state.exam.active) switchView('dashboard');
-        }
+        async function generateAIQuestion(topic) {
+            const loading = document.getElementById('ai-loading');
+            loading.classList.remove('hidden');
+            
+            const system = "你是一位專業的銀行招考命題官。請出一題與銀行英語相關的選擇題。必須嚴格遵守 JSON 格式輸出，且不得有 Markdown 標記。";
+            const prompt = `針對主題「${topic}」出一題英文選擇題。JSON 結構：{"type": "${topic}", "text": "題目(英文)", "options": ["選項A", "選項B", "選項C", "選項D"], "ans": 正確索引(0-3), "exp": "解析(中文，請務必引用《銀行法》相關觀點若適用)"}`;
+            
+            const result = await callGemini(prompt, system, { responseMimeType: "application/json" });
+            loading.classList.add('hidden');
 
-        // --- 練習與考試系統 ---
-        function getDynamicQuestion() {
-            const blueprint = questionBlueprints[Math.floor(Math.random() * questionBlueprints.length)];
-            const bank = banks[Math.floor(Math.random() * banks.length)];
-            return {
-                id: "dyn_" + Date.now() + Math.random(),
-                bank, year: 2024, type: blueprint.type,
-                text: blueprint.pattern(subjects[Math.floor(Math.random() * subjects.length)], verbs[Math.floor(Math.random() * verbs.length)]), 
-                options: [...blueprint.options], 
-                ans: blueprint.ans, 
-                exp: blueprint.exp
-            };
-        }
-
-        function startExam() {
-            state.exam.active = true;
-            state.exam.score = 0;
-            state.exam.currentIndex = 0;
-            state.exam.correctCount = 0;
-            state.exam.list = Array.from({length: 10}, () => getDynamicQuestion());
-            switchView('practice');
-            renderQuestion(state.exam.list[0]);
-        }
-
-        function loadNextQuestion() {
-            renderQuestion(getDynamicQuestion());
+            if (result) {
+                try {
+                    const q = JSON.parse(result);
+                    q.bank = "✨ AI 實時命題";
+                    switchView('practice');
+                    renderQuestion(q);
+                } catch (e) {
+                    showToast("AI 回應解析失敗，請稍後再試。");
+                }
+            } else {
+                showToast("連線超時，請檢查網路。");
+            }
         }
 
         function renderQuestion(q) {
             state.currentQ = q;
             document.getElementById('explanation-box').classList.add('hidden');
             document.getElementById('ai-deep-analysis').classList.add('hidden');
-            document.getElementById('ai-deep-btn').disabled = false;
-            
-            const sourceEl = document.getElementById('question-source');
-            const progBar = document.getElementById('exam-progress-bar');
-            
-            if (state.exam.active) {
-                const step = state.exam.currentIndex + 1;
-                sourceEl.innerText = `模擬考 - ${step} / 10`;
-                progBar.style.width = (step * 10) + '%';
-                document.getElementById('btn-next-step').innerHTML = (state.exam.currentIndex === 9) ? "<span>查看總結報告</span>" : "<span>下一題</span> <i class='fas fa-arrow-right'></i>";
-            } else {
-                sourceEl.innerText = `${q.year} ${q.bank}`;
-                progBar.style.width = '0%';
-                document.getElementById('btn-next-step').innerHTML = "<span>下一題</span> <i class='fas fa-arrow-right'></i>";
-            }
-            
-            document.getElementById('question-type-tag').innerText = q.type;
             document.getElementById('question-text').innerText = q.text;
+            document.getElementById('question-source').innerText = q.bank;
+            document.getElementById('question-type-tag').innerText = q.type;
+
             const grid = document.getElementById('options-grid');
             grid.innerHTML = '';
             q.options.forEach((opt, i) => {
                 const btn = document.createElement('button');
-                btn.className = "option-card text-left p-5 border-2 border-gray-100 rounded-2xl hover:border-blue-400 hover:bg-blue-50 flex items-center group bg-white w-full";
-                btn.innerHTML = `<span class="bg-gray-100 group-hover:bg-blue-600 group-hover:text-white w-10 h-10 rounded-xl flex items-center justify-center font-black mr-4 text-gray-500 transition-all flex-shrink-0">${String.fromCharCode(65+i)}</span><span class="text-slate-700 font-bold">${opt}</span>`;
+                btn.className = "option-card text-left p-5 border-2 border-gray-100 rounded-2xl flex items-center bg-white w-full hover:border-blue-300";
+                btn.innerHTML = `<span class="bg-gray-100 w-8 h-8 rounded-lg flex items-center justify-center font-black mr-4 text-gray-500">${String.fromCharCode(65+i)}</span><span class="font-bold">${opt}</span>`;
                 btn.onclick = () => handleAnswer(i);
                 grid.appendChild(btn);
             });
@@ -469,15 +380,13 @@
             const btns = document.querySelectorAll('.option-card');
             btns.forEach(b => b.onclick = null);
             btns[q.ans].classList.add('option-correct');
+            
             if (!isCorrect) {
                 btns[choice].classList.add('option-wrong');
-                if (!state.stats.wrongAnswers.some(x => x.text === q.text)) {
-                    state.stats.wrongAnswers.push({...q, userChoice: choice, addedDate: Date.now()});
-                }
+                state.stats.wrongAnswers.push({...q, userChoice: choice, date: new Date().toLocaleDateString()});
             } else {
-                state.stats.coins += 5;
-                state.stats.exp += 20;
-                if (state.exam.active) state.exam.correctCount++;
+                state.stats.coins += 10;
+                state.stats.exp += 25;
             }
             state.stats.todayCount++;
             document.getElementById('explanation-text').innerText = q.exp;
@@ -485,142 +394,55 @@
             saveState();
         }
 
-        function nextQuestion() {
-            if (state.exam.active) {
-                state.exam.currentIndex++;
-                if (state.exam.currentIndex < state.exam.list.length) renderQuestion(state.exam.list[state.exam.currentIndex]);
-                else finishExam();
-            } else loadNextQuestion();
-        }
-
-        function finishExam() {
-            state.exam.active = false;
-            const finalScore = (state.exam.correctCount / 10) * 100;
-            document.getElementById('result-score').innerText = finalScore;
-            document.getElementById('result-total').innerText = "10";
-            document.getElementById('result-correct').innerText = state.exam.correctCount;
-            document.getElementById('result-coins').innerText = state.exam.correctCount * 5;
-            const iconWrap = document.getElementById('result-icon');
-            const sub = document.getElementById('result-subtitle');
-            if (finalScore >= 90) { iconWrap.innerHTML = '<i class="fas fa-crown text-8xl text-yellow-500"></i>'; sub.innerText = "超群絕倫！"; }
-            else if (finalScore >= 60) { iconWrap.innerHTML = '<i class="fas fa-medal text-8xl text-blue-500"></i>'; sub.innerText = "合格！"; }
-            else { iconWrap.innerHTML = '<i class="fas fa-book-reader text-8xl text-gray-400"></i>'; sub.innerText = "繼續努力！"; }
-            switchView('result');
-        }
-
-        // --- AI 引擎功能 ---
-        async function fetchDailyAISuggestion() {
-            const system = "你是一位精通金融英文招考的專家導師。";
-            const prompt = "提供一個銀行招考常見的高階金融詞彙。僅回傳單詞，不要任何標點。";
-            const text = await callGemini(prompt, system);
-            if (text) {
-                const box = document.getElementById('ai-suggestion-box');
-                box.innerText = text.trim();
-                box.classList.remove('loading-skeleton', 'italic');
-            }
-        }
-
-        async function generateAIQuestion(topic) {
-            const loading = document.getElementById('ai-loading');
-            loading.classList.remove('hidden');
-            document.querySelectorAll('.ai-gen-btn').forEach(b => b.disabled = true);
-
-            const system = `你是一位專業的銀行招考命題官。請針對主題生成一題英文選擇題。嚴格遵守 JSON 格式輸出。`;
-            const prompt = `請生成一題關於「${topic}」的銀行招考程度英文選擇題（包含 type, text, options, ans, exp）。解析 exp 請用繁體中文，著重於詞彙辨析與文法邏輯。`;
-
-            const config = {
-                responseMimeType: "application/json",
-                responseSchema: {
-                    type: "OBJECT",
-                    properties: {
-                        type: { type: "STRING" },
-                        text: { type: "STRING" },
-                        options: { type: "ARRAY", items: { type: "STRING" }, minItems: 4, maxItems: 4 },
-                        ans: { type: "INTEGER", minimum: 0, maximum: 3 },
-                        exp: { type: "STRING" }
-                    },
-                    required: ["type", "text", "options", "ans", "exp"]
-                }
-            };
-
-            const result = await callGemini(prompt, system, config);
-            loading.classList.add('hidden');
-            document.querySelectorAll('.ai-gen-btn').forEach(b => b.disabled = false);
-
-            if (result) {
-                try {
-                    const q = JSON.parse(result.replace(/```json|```/g, '').trim());
-                    q.bank = "✨ AI 考情預測";
-                    q.year = "2025";
-                    q.id = "ai_" + Date.now();
-                    switchView('practice');
-                    renderQuestion(q);
-                } catch (e) { showToast("解析失敗。"); }
-            }
-        }
-
         async function askAIAssistance() {
-            const analysisBox = document.getElementById('ai-deep-analysis');
             const content = document.getElementById('ai-analysis-content');
-            const btn = document.getElementById('ai-deep-btn');
-            analysisBox.classList.remove('hidden');
-            content.innerHTML = "<div class='flex items-center space-x-2'><i class='fas fa-circle-notch fa-spin'></i> <span>AI 分析中...</span></div>";
-            btn.disabled = true;
+            document.getElementById('ai-deep-analysis').classList.remove('hidden');
+            content.innerHTML = "<div class='flex items-center space-x-2'><i class='fas fa-spinner fa-spin'></i><span>AI 正在研讀題目...</span></div>";
 
-            const system = "你是一位精通金融英文招考的專業導師。";
-            const prompt = `請針對此題目進行深度解析：
-            題目：${state.currentQ.text}
-            正確答案：${state.currentQ.options[state.currentQ.ans]}
-            要求：
-            1. 分析題目中的關鍵文法結構或陷阱。
-            2. 解釋金融詞彙在銀行情境中的具體意涵。
-            3. 提供一個金融業職場例句。
-            請使用繁體中文。`;
-
-            const result = await callGemini(prompt, system);
-            content.innerText = result || "暫無數據。";
+            const prompt = `題目：${state.currentQ.text}\n正確答案：${state.currentQ.options[state.currentQ.ans]}\n請提供更深入的解析。`;
+            const result = await callGemini(prompt, "你是一位精通金融法規與銀行英文的專家。");
+            content.innerText = result || "暫時無法取得 AI 解析。";
         }
 
-        // --- 錯題本 ---
+        function loadNextQuestion() {
+            // 隨機從題庫或藍圖生成
+            const samples = [
+                { bank: "台灣銀行", type: "詞彙應用", text: "The bank requires a _____ of at least 20% for this mortgage loan.", options: ["down payment", "installment", "collateral", "interest"], ans: 0, exp: "Down payment 意為「頭期款」。根據一般授信實務，成數通常需自備兩成。" },
+                { bank: "第一銀行", type: "文法結構", text: "Neither the manager nor the clerks _____ aware of the new AML regulations.", options: ["is", "are", "was", "were"], ans: 1, exp: "Neither A nor B 結構中，動詞需與靠近的主詞(clerks)一致，故用複數 are。" }
+            ];
+            renderQuestion(samples[Math.floor(Math.random() * samples.length)]);
+        }
+
         function renderNotebook() {
             const container = document.getElementById('notebook-items');
-            container.innerHTML = '';
-            if (state.stats.wrongAnswers.length === 0) {
-                container.innerHTML = `<div class='text-center py-20 text-gray-400'>目前暫無錯題。</div>`;
-                return;
-            }
-            state.stats.wrongAnswers.slice().reverse().forEach((q, idx) => {
-                const realIndex = state.stats.wrongAnswers.length - 1 - idx;
+            container.innerHTML = state.stats.wrongAnswers.length === 0 ? "<p class='text-center py-10 text-gray-400'>目前無弱點紀錄</p>" : "";
+            state.stats.wrongAnswers.forEach((q, i) => {
                 const div = document.createElement('div');
-                div.className = "bg-white p-6 rounded-2xl shadow-sm border border-gray-100 relative fade-in";
+                div.className = "bg-white p-6 rounded-2xl border border-gray-100 shadow-sm";
                 div.innerHTML = `
-                    <div class="flex justify-between items-start mb-2"><span class="text-[10px] font-black text-red-500 uppercase bg-red-50 px-2 py-0.5 rounded">${q.type}</span><button onclick="removeWrongItem(${realIndex})" class="text-gray-300"><i class="fas fa-times-circle"></i></button></div>
-                    <p class="font-bold text-slate-800 mb-4">${q.text}</p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs mb-4">
-                        ${q.options.map((opt, i) => `<div class="p-3 rounded-xl ${i === q.ans ? 'bg-green-50 text-green-700 font-bold border border-green-100' : (i === q.userChoice ? 'bg-red-50 text-red-700' : 'bg-gray-50 text-gray-400')}">${opt}</div>`).join('')}
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-[10px] bg-red-50 text-red-500 px-2 py-0.5 rounded font-black">${q.type}</span>
+                        <span class="text-[10px] text-gray-300">${q.date || ''}</span>
                     </div>
-                    <p class="text-[11px] text-gray-500 bg-slate-50 p-3 rounded-lg border-l-2 border-blue-500">${q.exp}</p>`;
+                    <p class="font-bold text-slate-800 mb-2">${q.text}</p>
+                    <p class="text-xs text-green-600 font-bold">正確：${q.options[q.ans]}</p>
+                `;
                 container.appendChild(div);
             });
         }
 
-        function removeWrongItem(index) {
-            state.stats.wrongAnswers.splice(index, 1);
-            saveState(); renderNotebook();
-        }
-
         function clearNotebook() {
-            if (confirm("清除所有紀錄？")) { state.stats.wrongAnswers = []; saveState(); renderNotebook(); }
+            if(confirm("確定要清除所有紀錄嗎？")) {
+                state.stats.wrongAnswers = [];
+                saveState();
+                renderNotebook();
+            }
         }
 
         window.onload = () => {
-            const today = new Date().toLocaleDateString();
-            if (state.stats.lastDate !== today) {
-                state.stats.todayCount = 0; state.stats.lastDate = today; state.stats.streak++;
-                saveState();
-            }
-            updateStatsUI(); 
-            fetchDailyAISuggestion();
+            updateStatsUI();
+            // 初次嘗試連線檢查
+            callGemini("Say 'connected'", "System Test").then(res => setAIStatus(!!res));
         };
     </script>
 </body>
